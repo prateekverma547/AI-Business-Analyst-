@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Project workspace data
+# Ignore all client inputs except the template
+smart-ba-workspace/inputs/*
+!smart-ba-workspace/inputs/_template/
+
+# Ignore all generated outputs
+smart-ba-workspace/outputs/

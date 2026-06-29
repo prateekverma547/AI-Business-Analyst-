@@ -16,6 +16,7 @@
 - [ ] Competitor References
 - [ ] Technical Architecture Docs
 - [ ] Previous BA Artefacts
+- [ ] Output format samples (drop into the `formats/` folder — see `formats/README.md`)
 - [ ] Other:
 
 ## Key Constraints

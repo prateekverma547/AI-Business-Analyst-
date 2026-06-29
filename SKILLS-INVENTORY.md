@@ -53,6 +53,8 @@ Translate decisions into engineering-ready work.
 - [user-story-mapping](skills/user-story-mapping/SKILL.md)
 - [user-story-mapping-workshop](skills/user-story-mapping-workshop/SKILL.md)
 - [epic-breakdown-advisor](skills/epic-breakdown-advisor/SKILL.md)
+- [nfr-document](skills/nfr-document/SKILL.md)
+- [figjam-storyboard](skills/figjam-storyboard/SKILL.md)
 - [roadmap-planning](skills/roadmap-planning/SKILL.md) (workflow)
 
 ### 7. Communication & Storytelling
@@ -293,6 +295,19 @@ Skills about how to run sessions and how to add skills to the repo.
 
 ---
 
+## figjam-storyboard
+**Purpose:** Turn UI screens into an annotated user-flow storyboard in the house "Internal File" format — sections per flow, screens connected by labelled arrows, numbered badges, colour-coded annotation cards, decision pills, a user-journey timeline, and security/design-decision notes.
+**Input it needs:** Either (A) a Figma design URL / file key, or (B) a PDF of screens or screenshot images.
+**Output it produces:** Path A → an editable FigJam/Figma board (clones the real screens). Path B → the same storyboard rendered to a PDF + JPEG via a local Pillow renderer.
+**Key instructions summary:**
+- Group screens into flows (by row / name prefix), then confirm the grouping with the user before building — the highest-leverage checkpoint.
+- Audit each flow against the edge-case checklist and generate sample screens only for missing states (loading, empty, error, timeout, expired link, locked).
+- Annotations must be specific to each screen's real content — capture per-field validation rules for form screens.
+- Colour-code consistently by state (neutral / error / warning / success / secure / entry).
+- Ships with `references/` (format spec, edge cases, validation rules, Figma helpers) and `scripts/render_storyboard.py` for offline rendering.
+
+---
+
 ## finance-based-pricing-advisor
 **Purpose:** Evaluate the financial impact of a specific pricing change (price increase, new tier, add-on, usage-based, discount, packaging).
 **Input it needs:** Current ARPU/ARPA/churn/conversion, proposed change, affected segment, total customers/MRR, CAC, NRR.
@@ -340,6 +355,18 @@ Skills about how to run sessions and how to add skills to the repo.
 - Solutions are hypotheses to test, not commitments to build.
 - Surface the single riskiest assumption (Box 7) and design the smallest experiment (Box 8).
 - Use [workshop-facilitation](skills/workshop-facilitation/SKILL.md) protocol.
+
+---
+
+## nfr-document
+**Purpose:** Generate a comprehensive, client-ready Non-Functional Requirements (NFR) document covering quality attributes, constraints, and operational standards the system must meet — independent of functional features.
+**Input it needs:** Any BA artefact — SOW (richest signal), BRD/FRD/SRS, sales deck, user flows, feature listing, minutes of meeting, or risk register. Falls back to user-provided project context (assumptions flagged) when no file is given.
+**Output it produces:** Structured NFR document (.md + .html twin) across up to 10+ categories (Performance, Scalability, Availability, Security, Usability, Compatibility, Data Integrity, Privacy, Maintainability, Third-Party Integration), each NFR with ID, measurable statement, metric, MoSCoW priority, and notes; plus a summary table and open-questions log.
+**Key instructions summary:**
+- Every NFR must be measurable — a concrete number, threshold, or standard reference (WCAG 2.1 AA, TLS 1.2+, OWASP Top 10); no vague adjectives.
+- Derive every entry from the source — reference real platform, integration, and data names; never copy boilerplate.
+- Quantity scales with project type (20-30 simple web → 50-70 complex multi-role / multi-region platform).
+- Apply NFR intelligence rules (admin panel → MFA + audit trail; EU/UK → GDPR + soft-delete; mobile apps → launch time + cert pinning; payments → PCI-DSS scope).
 
 ---
 

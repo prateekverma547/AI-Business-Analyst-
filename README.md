@@ -8,6 +8,18 @@ The workflow is **session-based**: one artefact per session, driven by what you 
 
 ---
 
+## ✨ What's new
+
+*Full notes in [CHANGELOG.md](CHANGELOG.md).*
+
+- **Two new artefacts** — generate **NFR documents** (non-functional requirements from your SOW/BRD/FRD, measurable and MoSCoW-prioritised) and **FigJam storyboards** (turn Figma screens or a PDF of screens into an annotated user-flow board).
+- **Per-project output formats** — drop a sample artefact into a project's `formats/` folder and Claude matches that layout for that artefact type. Style only, never content. *(See "Set the output format" below.)*
+- **Consistent, connected artefacts** — new documents now read your existing outputs and stay consistent with them (same terminology, scope, personas — no contradictions).
+- **Richer session log** — `SESSIONS.md` now records the skill used, what each artefact was built from, what changed, and any open questions.
+- **New name** — Smart BA Workspace is now **C.R.A.F.T.**
+
+---
+
 ## How it works
 
 1. You drop a client's raw inputs into `workspace/inputs/{project}/`.
@@ -122,8 +134,8 @@ You don't need to memorise the skill catalogue — describe the artefact in plai
 3. **Strategy & Vision** — product strategy sessions, opportunity-solution trees
 4. **Validation & Probes** — proof-of-life probes, lean UX canvases
 5. **Prioritization & Investment** — RICE, ICE, value-vs-effort, prioritisation advisor
-6. **Definition & Planning** — PRDs, epic hypotheses, story maps, story splitting
-7. **Communication & Roadmaps** — roadmap planning, press releases, EOL messages
+6. **Definition & Planning** — PRDs, NFR documents, epic hypotheses, story maps, story splitting
+7. **Communication & Roadmaps** — roadmap planning, FigJam storyboards, press releases, EOL messages
 8. **Career & Readiness** — interview prep, executive onboarding, readiness advisors
 
 ---
